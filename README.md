@@ -61,6 +61,19 @@ copy its folders into your mod:
 - `lua/` — LuaSocket, LuaSec and lua-cjson Lua modules
 - `certs/` — `ca-certificates.crt`
 
+## Verifying provenance
+
+The release zip and the files inside it carry
+[artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations).
+Check a download with the GitHub CLI:
+
+```powershell
+gh attestation verify dcs-lua-bundle-<version>-windows-x64.zip --repo okopanja/dcs-lua-bundle
+```
+
+The same command works for an extracted file, such as `dll\ssl.dll`. Pull request
+builds are not attested.
+
 ## Releasing
 
 ```powershell
@@ -76,12 +89,21 @@ A workflow can also build the bundle itself:
 jobs:
   build-lua-libraries:
     uses: okopanja/dcs-lua-bundle/.github/workflows/build.yml@main
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
 ```
 
 The `lua-libraries-windows-x64` artifact holds the same `dll/`, `lua/` and
-`certs/` folders. While this repository is private, other repositories cannot
-check out its build files with their default token, so the call only works from
-within this repository.
+`certs/` folders. All three permissions are required, otherwise GitHub rejects
+the workflow.
+
+Attestations made this way are stored in the calling repository. Verify them with:
+
+```powershell
+gh attestation verify <file> --repo <owner>/<caller> --signer-workflow okopanja/dcs-lua-bundle/.github/workflows/build.yml
+```
 
 ## License
 
