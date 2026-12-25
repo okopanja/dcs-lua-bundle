@@ -24,6 +24,9 @@ on:
 
 permissions:
   contents: read
+  # Both are needed to sign and store artifact attestations; callers must grant them too.
+  id-token: write
+  attestations: write
 
 jobs:
   build:
@@ -46,6 +49,12 @@ jobs:
       - name: Build Lua libraries
         shell: pwsh
         run: .\build\bootstrap.ps1
+
+      - name: Generate artifact attestations
+        if: github.event_name != 'pull_request'
+        uses: actions/attest@v4
+        with:
+          subject-path: build/lua-libraries/**
 
       - name: Upload Lua libraries
         id: upload-lua-libraries
