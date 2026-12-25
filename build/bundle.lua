@@ -3,14 +3,14 @@ local util = require("util")
 local bundle = {}
 
 local dlls = {
-  "cjson.dll",
+  -- "cjson.dll",
   "mime\\core.dll",
   "socket\\core.dll",
   "ssl.dll",
 }
 
 local modules = {
-  "cjson\\util.lua",
+  -- "cjson\\util.lua",
   "ltn12.lua",
   "mime.lua",
   "socket.lua",

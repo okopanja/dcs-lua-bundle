@@ -13,9 +13,9 @@ return function(root, luaRoot)
       cache = work .. "\\luarocks-cache",
       config = work .. "\\luarocks-config.lua",
     },
-    luacjson = {
-      version = "2.1.0.10-1",
-    },
+    -- luacjson = {
+    --   version = "2.1.0.10-1",
+    -- },
     luasocket = {
       version = "3.1.0-1",
     },
