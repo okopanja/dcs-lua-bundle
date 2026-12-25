@@ -29,7 +29,7 @@ of the build, which is written in Lua.
 | `build/config.lua` | Versions and paths of everything except Lua itself. |
 | `build/openssl.lua` | Downloads and unpacks the OpenSSL SDK. |
 | `build/luarocks.lua` | Downloads LuaRocks, writes its config and runs it. |
-| `build/luasocket.lua`, `build/luasec.lua`, `build/luacjson.lua` | Build the three libraries. |
+| `build/luasocket.lua`, `build/luasec.lua` | Build the three libraries. |
 | `build/bundle.lua` | Stages the output and runs the smoke test. |
 | `build/util.lua` | Command and file helpers. |
 | `build/smoke_test.lua` | Loads the staged libraries and makes a verified HTTPS request. |
