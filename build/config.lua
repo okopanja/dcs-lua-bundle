@@ -1,0 +1,35 @@
+-- Versions and paths of everything built after the Lua interpreter.
+return function(root, luaRoot)
+  local work = root .. "\\build\\work"
+  return {
+    openssl = {
+      releaseTag = "publish/4.1.1-2",
+      dir = work .. "\\openssl",
+    },
+    luarocks = {
+      version = "3.13.0",
+      dir = work .. "\\luarocks",
+      tree = work .. "\\rocks",
+      cache = work .. "\\luarocks-cache",
+      config = work .. "\\luarocks-config.lua",
+    },
+    luacjson = {
+      version = "2.1.0.10-1",
+    },
+    luasocket = {
+      version = "3.1.0-1",
+    },
+    luasec = {
+      repository = "https://github.com/lunarmodules/luasec.git",
+      tag = "v1.3.2",
+      rockspec = "luasec-1.3.2-2.rockspec",
+      dir = work .. "\\luasec",
+    },
+    root = root,
+    certificates = root .. "\\certs\\ca-certificates.crt",
+    external = root .. "\\external",
+    work = work,
+    luaBin = luaRoot .. "\\src",
+    output = root .. "\\build\\lua-libraries",
+  }
+end

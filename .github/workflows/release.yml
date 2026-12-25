@@ -1,0 +1,35 @@
+name: Release Lua libraries
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  release:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      contents: write
+    steps:
+      - name: Download Lua library artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: lua-libraries-windows-x64
+          path: lua-libraries
+
+      - name: Package
+        run: |
+          cd lua-libraries
+          zip -9 -r "../dcs-lua-bundle-${GITHUB_REF_NAME#v}-windows-x64.zip" .
+
+      - name: Create release and upload asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dcs-lua-bundle-*.zip --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag

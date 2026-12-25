@@ -1,0 +1,89 @@
+# dcs-lua-bundle
+
+Self-contained build of the Lua libraries used by DCS:World add-ons:
+
+- **LuaSocket** 3.1.0 (networking extension)
+- **LuaSec** 1.3.2 (TLS/SSL over LuaSocket, statically linked against OpenSSL)
+- **lua-cjson** 2.1.0.10 (JSON encoding and decoding)
+- **CA certificates** bundle (`ca-certificates.crt`)
+
+The libraries are built for 64-bit Lua 5.1.5 and released as a versioned zip so
+any of your other projects can consume the exact same pre-built DLLs and Lua
+modules.
+
+## Why this repo
+
+The Lua-library build used to live inside the DataLink workflow. This repository
+hosts the build so it can run on its own and the resulting bundle can be
+downloaded by other repos instead of being rebuilt for every release.
+
+## Build system layout
+
+PowerShell only compiles the Lua interpreter. That interpreter then runs the rest
+of the build, which is written in Lua.
+
+| File | Purpose |
+|------|---------|
+| `build/bootstrap.ps1` | Downloads and compiles Lua 5.1.5, then runs `build.lua`. |
+| `build/build.lua` | Runs the steps below in order. |
+| `build/config.lua` | Versions and paths of everything except Lua itself. |
+| `build/openssl.lua` | Downloads and unpacks the OpenSSL SDK. |
+| `build/luarocks.lua` | Downloads LuaRocks, writes its config and runs it. |
+| `build/luasocket.lua`, `build/luasec.lua`, `build/luacjson.lua` | Build the three libraries. |
+| `build/bundle.lua` | Stages the output and runs the smoke test. |
+| `build/util.lua` | Command and file helpers. |
+| `build/smoke_test.lua` | Loads the staged libraries and makes a verified HTTPS request. |
+| `.github/workflows/build.yml` | Reusable workflow that builds and uploads the bundle. |
+| `.github/workflows/release.yml` | On a `v*` tag, builds and publishes a GitHub release. |
+| `external/` | MSVC build script and LuaSec rockspec. |
+| `certs/` | CA certificate bundle shipped with the libraries. |
+
+## Local build
+
+Needs Visual Studio with the C++ tools, Git and an internet connection. From an
+**x64 Native Tools Command Prompt**, in the repository root:
+
+```bat
+powershell -ExecutionPolicy Bypass -File build\bootstrap.ps1
+```
+
+The result is written to `build\lua-libraries\`. Everything downloaded or
+compiled along the way stays in `build\work\`, which is recreated on every run.
+No admin rights are needed, and existing Lua, LuaRocks and OpenSSL installations
+are left alone.
+
+## Consuming the bundle
+
+Download `dcs-lua-bundle-<version>-windows-x64.zip` from the releases page and
+copy its folders into your mod:
+
+- `dll/` — `ssl.dll`, `cjson.dll`, `socket/core.dll`, `mime/core.dll`
+- `lua/` — LuaSocket, LuaSec and lua-cjson Lua modules
+- `certs/` — `ca-certificates.crt`
+
+## Releasing
+
+```powershell
+git tag v<version>
+git push origin v<version>
+```
+
+## CI
+
+A workflow can also build the bundle itself:
+
+```yaml
+jobs:
+  build-lua-libraries:
+    uses: okopanja/dcs-lua-bundle/.github/workflows/build.yml@main
+```
+
+The `lua-libraries-windows-x64` artifact holds the same `dll/`, `lua/` and
+`certs/` folders. While this repository is private, other repositories cannot
+check out its build files with their default token, so the call only works from
+within this repository.
+
+## License
+
+The bundled libraries carry their own licenses (Lua: MIT/ZLib, LuaSocket: MIT,
+LuaSec: MIT, OpenSSL: OpenSSL). See the individual project READMEs for details.

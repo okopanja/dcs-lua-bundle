@@ -1,0 +1,56 @@
+name: Build Lua libraries
+
+on:
+  workflow_call:
+    outputs:
+      artifacts:
+        description: "Artifact ID produced by the build."
+        value: ${{ jobs.build.outputs.artifacts }}
+  workflow_dispatch:
+  push:
+    branches:
+      - '**'
+    paths:
+      - '.github/workflows/build.yml'
+      - 'build/**'
+      - 'external/**'
+      - 'certs/**'
+  pull_request:
+    paths:
+      - '.github/workflows/build.yml'
+      - 'build/**'
+      - 'external/**'
+      - 'certs/**'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    outputs:
+      artifacts: ${{ steps.upload-lua-libraries.outputs.artifact-id }}
+    steps:
+      # A plain checkout would fetch the caller's repository when this workflow is reused.
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+
+      - name: Set up MSVC
+        uses: TheMrMilchmann/setup-msvc-dev@v4
+        with:
+          arch: x64
+
+      - name: Build Lua libraries
+        shell: pwsh
+        run: .\build\bootstrap.ps1
+
+      - name: Upload Lua libraries
+        id: upload-lua-libraries
+        uses: actions/upload-artifact@v7
+        with:
+          name: lua-libraries-windows-x64
+          path: build/lua-libraries
+          if-no-files-found: error

@@ -1,0 +1,6 @@
+# Local build cache — never commit intermediate build output.
+build/work/
+build/lua-libraries/
+*.log
+.DS_Store
+Thumbs.db
