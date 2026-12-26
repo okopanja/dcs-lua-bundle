@@ -4,7 +4,7 @@ Self-contained build of the Lua libraries used by DCS:World add-ons:
 
 - **LuaSocket** 3.1.0 (networking extension)
 - **LuaSec** 1.3.2 (TLS/SSL over LuaSocket, statically linked against OpenSSL)
-- **lua-cjson** 2.1.0.10 (JSON encoding and decoding)
+- ~~**lua-cjson** 2.1.0.10 (JSON encoding and decoding)~~
 - **CA certificates** bundle (`ca-certificates.crt`)
 
 The libraries are built for 64-bit Lua 5.1.5 and released as a versioned zip so
