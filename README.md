@@ -57,9 +57,9 @@ are left alone.
 Download `dcs-lua-bundle-<version>-windows-x64.zip` from the releases page and
 copy its folders into your mod:
 
-- `dll/` — `ssl.dll`, `cjson.dll`, `socket/core.dll`, `mime/core.dll`
-- `lua/` — LuaSocket, LuaSec and lua-cjson Lua modules
-- `certs/` — `ca-certificates.crt`
+- `dll/` - `ssl.dll`, `cjson.dll`, `socket/core.dll`, `mime/core.dll`
+- `lua/` - LuaSocket, LuaSec and lua-cjson Lua modules
+- `certs/` - `ca-certificates.crt`
 
 ## Verifying provenance
 
