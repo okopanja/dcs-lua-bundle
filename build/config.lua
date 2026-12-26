@@ -4,6 +4,7 @@ return function(root, luaRoot)
   return {
     openssl = {
       releaseTag = "publish/4.1.1-2",
+      signer = "OpenSSL Software Services Czech, s.r.o.",
       dir = work .. "\\openssl",
     },
     luarocks = {

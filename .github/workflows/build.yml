@@ -41,14 +41,22 @@ jobs:
           repository: ${{ job.workflow_repository }}
           ref: ${{ job.workflow_sha }}
 
-      - name: Set up MSVC
-        uses: TheMrMilchmann/setup-msvc-dev@v4
+      - name: Set up MSBuild
+        id: msbuild
+        uses: microsoft/setup-msbuild@v3
         with:
-          arch: x64
+          msbuild-architecture: x64
 
+      # setup-msbuild does not provide the compiler environment, so load it from the same Visual Studio.
       - name: Build Lua libraries
-        shell: pwsh
-        run: .\build\bootstrap.ps1
+        shell: cmd
+        env:
+          MSBUILD_PATH: ${{ steps.msbuild.outputs.msbuildPath }}
+          # Stops vcvars64.bat from changing the working directory.
+          VSCMD_START_DIR: ${{ github.workspace }}
+        run: |
+          call "%MSBUILD_PATH%\..\..\..\..\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          pwsh -NoProfile -File build\bootstrap.ps1
 
       - name: Generate artifact attestations
         if: github.event_name != 'pull_request'
