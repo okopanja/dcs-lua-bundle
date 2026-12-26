@@ -27,7 +27,8 @@ of the build, which is written in Lua.
 | `build/bootstrap.ps1` | Downloads and compiles Lua 5.1.5, then runs `build.lua`. |
 | `build/build.lua` | Runs the steps below in order. |
 | `build/config.lua` | Versions and paths of everything except Lua itself. |
-| `build/openssl.lua` | Downloads and unpacks the OpenSSL SDK. |
+| `build/openssl.lua` | Downloads the OpenSSL SDK, checks its signature and unpacks it. |
+| `build/verify-signature.ps1` | Checks the Authenticode signature of a downloaded file. |
 | `build/luarocks.lua` | Downloads LuaRocks, writes its config and runs it. |
 | `build/luasocket.lua`, `build/luasec.lua` | Build the three libraries. |
 | `build/bundle.lua` | Stages the output and runs the smoke test. |
