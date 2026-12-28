@@ -18,7 +18,10 @@ return function(root, luaRoot)
     --   version = "2.1.0.10-1",
     -- },
     luasocket = {
-      version = "3.1.0-1",
+      repository = "https://github.com/lunarmodules/luasocket.git",
+      tag = "v3.1.0",
+      rockspec = "rockspecs\\luasocket-3.1.0-1.rockspec",
+      dir = work .. "\\luasocket",
     },
     luasec = {
       repository = "https://github.com/lunarmodules/luasec.git",
