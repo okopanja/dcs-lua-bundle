@@ -1,5 +1,5 @@
 -- Loads the staged bundle and performs a certificate-verified HTTPS request.
--- Usage: lua.exe build\\smoke_test.lua <bundle directory>
+-- Usage: lua.exe build\smoke_test.lua <bundle directory>
 local root = assert(arg[1], "bundle directory argument is required")
 
 -- Only the staged files are searched, so nothing from the build tree can leak in.
