@@ -59,7 +59,8 @@ Download `dcs-lua-bundle-<version>-windows-x64.zip` from the releases page and
 copy its folders into your mod:
 
 - `dll/` - `ssl.dll`, `socket/core.dll`
-- `lua/` - LuaSocket and LuaSec Lua modules; `mime.lua` is included, but its native `mime/core.dll` is not
+- `lua/` - LuaSocket and LuaSec Lua modules; `mime.lua` is included, but its
+  native `mime/core.dll` is not
 - `certs/` - `ca-certificates.crt`
 
 The LuaSocket build still produces `mime/core.dll`, but it is not staged in the
