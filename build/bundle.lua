@@ -4,7 +4,8 @@ local bundle = {}
 
 local dlls = {
   -- "cjson.dll",
-  "mime\\core.dll",
+  -- Built by LuaSocket, but omitted from the distributable.
+  -- "mime\\core.dll",
   "socket\\core.dll",
   "ssl.dll",
 }

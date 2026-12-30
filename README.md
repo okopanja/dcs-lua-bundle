@@ -45,11 +45,11 @@ Needs Visual Studio with the C++ tools, Git and an internet connection. From an
 **x64 Native Tools Command Prompt**, in the repository root:
 
 ```bat
-powershell -ExecutionPolicy Bypass -File build\bootstrap.ps1
+powershell -ExecutionPolicy Bypass -File build\\bootstrap.ps1
 ```
 
-The result is written to `build\lua-libraries\`. Everything downloaded or
-compiled along the way stays in `build\work\`, which is recreated on every run.
+The result is written to `build\\lua-libraries\\`. Everything downloaded or
+compiled along the way stays in `build\\work\\`, which is recreated on every run.
 No admin rights are needed, and existing Lua, LuaRocks and OpenSSL installations
 are left alone.
 
@@ -58,9 +58,12 @@ are left alone.
 Download `dcs-lua-bundle-<version>-windows-x64.zip` from the releases page and
 copy its folders into your mod:
 
-- `dll/` - `ssl.dll`, `cjson.dll`, `socket/core.dll`, `mime/core.dll`
-- `lua/` - LuaSocket, LuaSec and lua-cjson Lua modules
+- `dll/` - `ssl.dll`, `socket/core.dll`
+- `lua/` - LuaSocket and LuaSec Lua modules (`mime.lua` is included, but its native `mime/core.dll` is not)
 - `certs/` - `ca-certificates.crt`
+
+The LuaSocket build still produces `mime/core.dll`, but it is not staged in the
+bundle or included in release zips.
 
 ## Verifying provenance
 
@@ -72,7 +75,7 @@ Check a download with the GitHub CLI:
 gh attestation verify dcs-lua-bundle-<version>-windows-x64.zip --repo okopanja/dcs-lua-bundle
 ```
 
-The same command works for an extracted file, such as `dll\ssl.dll`. Pull request
+The same command works for an extracted file, such as `dll\\ssl.dll`. Pull request
 builds are not attested.
 
 ## Releasing
